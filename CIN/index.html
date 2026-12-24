@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIN and LLPIN checker</title>
+  <meta name="description" content="Paste CINs and LLPINs to see whether each is valid and what it means.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>What does that company number say?</h1>
+      <p class="lede">Paste CINs or LLPINs. See which are valid, what is wrong with the rest, and what each one means.</p>
+      <ol class="anatomy" id="anatomy" aria-label="The six parts of a CIN"></ol>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="desk" aria-label="Numbers to check">
+      <label for="input">Your numbers, one per line</label>
+      <textarea id="input" rows="6" spellcheck="false" autocapitalize="characters" autocomplete="off"
+        placeholder="L17110MH1973PLC019786&#10;AAA-1234"></textarea>
+      <div class="actions">
+        <button type="button" class="primary" id="checkBtn">Check numbers</button>
+        <button type="button" id="sampleBtn">Try an example</button>
+        <button type="button" id="clearBtn">Clear</button>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <p class="message" id="message" role="alert" hidden></p>
+    </section>
+
+    <section id="results" hidden aria-label="Results">
+      <div class="summary">
+        <h2 id="summary" aria-live="polite"></h2>
+        <div class="tools">
+          <div class="filters" role="group" aria-label="Show">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="valid" aria-pressed="false">Valid</button>
+            <button type="button" data-filter="bad" aria-pressed="false">With problems</button>
+          </div>
+          <button type="button" id="csvBtn">Download CSV</button>
+        </div>
+      </div>
+      <ul class="list" id="list"></ul>
+      <p class="none" id="none" hidden></p>
+      <button type="button" class="more" id="moreBtn" hidden></button>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>This reads the format of a number. It does not confirm that the company or LLP exists. For that, look it up in MCA records.</p>
+    <p>Your numbers are checked in your browser and are not uploaded. A candidate's take-home project, not an official FileSure service.</p>
+  </footer>
+
+  <script src="cin.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
